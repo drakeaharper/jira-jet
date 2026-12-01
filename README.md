@@ -214,7 +214,10 @@ jet create --project PROJ --summary "Fix the bug"
 jet create --project PROJ --summary "New feature" --description "Add user authentication"
 
 # With epic link
-jet create --project PROJ --summary "Sub-task" --epic PROJ-100
+jet create --project PROJ --summary "Story" --epic PROJ-100
+
+# Sub-task under a parent ticket
+jet create --project PROJ --summary "Sub-task" --type Sub-task --parent PROJ-123
 
 # With custom issue type
 jet create --project PROJ --summary "Bug report" --type Bug
@@ -392,6 +395,7 @@ Create a new ticket.
 - `--description-file`: Read description from file (use `-` for stdin)
 - `--type, -t`: Issue type (default: Task)
 - `--epic, -e`: Epic key to link this ticket to
+- `--parent`: Parent ticket key, required for a Sub-task. Use either `--epic` or `--parent`.
 
 ### `jet epic EPIC-KEY`
 
